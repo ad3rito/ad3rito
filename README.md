@@ -1,8 +1,6 @@
 <div align="center">
 
 <picture>
-  <source media="(max-width: 640px) and (hover: none) and (pointer: coarse) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-compact.svg">
-  <source media="(max-width: 640px) and (hover: none) and (pointer: coarse)" srcset="assets/hero-light-compact.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <img src="assets/hero-light.svg" alt="Adérito. I’m the painter, AI is the brush. AI: OpenCode, DeepSeek Harness. Homelab: Umbrel. OS: Omarchy. Side hustle: Upsite Labs, game development.">
 </picture>

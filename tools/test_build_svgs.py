@@ -21,10 +21,12 @@ class ProfileTest(unittest.TestCase):
                         ElementTree.fromstring(svg)
                         self.assertNotRegex(svg, r"<script|<foreignObject|<text|@import|url\((?!#)|href=\"(?!#)")
 
-    def test_readme_uses_every_asset_except_paired_desktop_cards(self):
+    def test_readme_uses_only_intended_assets(self):
         used = set(re.findall(r'(?:srcset|src)="([^"]+)"', README))
         # The README shows these side by side, so it uses their compact drawings at every width.
         unused = {f"assets/{name}-{theme}.svg" for name in build.PAIRED for theme in build.THEMES}
+        # Always show the horizontal intro, even in narrow or embedded browsers.
+        unused.update(f"assets/hero-{theme}-compact.svg" for theme in build.THEMES)
         files = {f"assets/{p.name}" for p in (build.ROOT / "assets").iterdir()}
         self.assertEqual(used - files, set(), "README points at missing assets")
         self.assertEqual(files - used, unused)
