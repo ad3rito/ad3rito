@@ -7,97 +7,70 @@
   <img src="assets/hero-light.svg" alt="Adérito. I’m the painter, AI is the brush. AI: OpenCode, DeepSeek Harness. Homelab: Umbrel. OS: Omarchy. Side hustle: Upsite Labs, game development.">
 </picture>
 
-## Featured projects
+**I’m Adérito.** I build **AI agents and automations** for businesses, and run my own services on a home server.
 
-### Upsite Assistant
+## What I build
 
+<table align="center" width="100%">
+<tr>
+<td width="50%" valign="top" align="left">
+<h3>Upsite Assistant</h3>
+<p>An AI assistant that replies to <strong>Instagram and WhatsApp messages</strong> for businesses. Staff can take over any conversation from the <strong>admin panel</strong>.</p>
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/upsite-assistant-dark-compact.svg">
-  <source media="(max-width: 640px)" srcset="assets/upsite-assistant-light-compact.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/upsite-assistant-dark.svg">
-  <img src="assets/upsite-assistant-light.svg" alt="Sample messages: the assistant replies on its own to an Instagram DM and a WhatsApp DM.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/upsite-assistant-dark-compact.svg">
+  <img width="360" src="assets/upsite-assistant-light-compact.svg" alt="Sample messages: the assistant replies on its own to an Instagram DM and a WhatsApp DM.">
 </picture>
-
-<table align="center"><tr><td align="left">
-Upsite Assistant automatically replies to Instagram and WhatsApp messages for businesses. Staff can take over from the admin panel.
-</td></tr></table>
-
-`Cloudflare Workers` `AI agents`
-
-### Hermes / Olympus
-
+</td>
+<td width="50%" valign="top" align="left">
+<h3>Hermes / Olympus</h3>
+<p>I send <code>Zeus</code> a task on <strong>Telegram</strong>. He passes it to a specialist, like <code>Hestia</code> for Home Assistant or <code>Daedalus</code> for Docker. Olympus runs on <em>Nous Research’s Hermes Agent</em>.</p>
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/olympus-dark-compact.svg">
-  <source media="(max-width: 640px)" srcset="assets/olympus-light-compact.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/olympus-dark.svg">
-  <img src="assets/olympus-light.svg" alt="Zeus sends sample messages to five specialist agents: Hestia for Home Assistant, Daedalus for Docker, Hephaestus for code, Apollo for research and Orpheus for media.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/olympus-dark-compact.svg">
+  <img width="360" src="assets/olympus-light-compact.svg" alt="Zeus sends sample messages to five specialist agents: Hestia for Home Assistant, Daedalus for Docker, Hephaestus for code, Apollo for research and Orpheus for media.">
 </picture>
-
-<table align="center"><tr><td align="left">
-I message Zeus on Telegram. He sends each task to the right agent, like Hestia for Home Assistant or Daedalus for Docker. I built Olympus on Nous Research’s Hermes Agent.
-</td></tr></table>
-
-`Hermes Agent` `Docker` `Telegram`
-
-### OpenCode and Council
-
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="left">
+<h3>OpenCode &amp; Council</h3>
+<p>I use <strong>OpenCode</strong> to write code. When I want a second opinion, <code>Council</code> asks <strong>Claude, GPT and DeepSeek</strong> the same question and combines their answers.</p>
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/council-dark-compact.svg">
-  <source media="(max-width: 640px)" srcset="assets/council-light-compact.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/council-dark.svg">
-  <img src="assets/council-light.svg" alt="One question goes to Claude, GPT and DeepSeek. They debate it and give one answer.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/council-dark-compact.svg">
+  <img width="360" src="assets/council-light-compact.svg" alt="One question goes to Claude, GPT and DeepSeek. They debate it and give one answer.">
 </picture>
-
-<table align="center"><tr><td align="left">
-I use OpenCode to work on code. When I want a second opinion, I run Council: Claude, GPT and DeepSeek weigh in on the same question, then I get one combined answer.
-</td></tr></table>
-
-`OpenCode` `Claude` `GPT` `DeepSeek`
-
-### Home 3D Wall
-
+</td>
+<td width="50%" valign="top" align="left">
+<h3>Home 3D Wall</h3>
+<p>A custom <strong>Home Assistant</strong> card that shows my lights, blinds and live weather in a <strong>3D view of my home</strong>.</p>
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/home-3d-wall-dark-compact.svg">
-  <source media="(max-width: 640px)" srcset="assets/home-3d-wall-light-compact.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/home-3d-wall-dark.svg">
-  <img src="assets/home-3d-wall-light.svg" alt="Illustration of a 3D room with a lamp on, blinds half down and rain outside. The layout is invented.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/home-3d-wall-dark-compact.svg">
+  <img width="360" src="assets/home-3d-wall-light-compact.svg" alt="Illustration of a 3D room with a lamp on, blinds half down and rain outside. The layout is invented.">
 </picture>
-
-<table align="center"><tr><td align="left">
-A custom Home Assistant card that shows my lights, blinds and live weather in a 3D view of my home.
-</td></tr></table>
-
-`Home Assistant` `Custom card`
-
-### Command Center
-
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="left">
+<h3>Command Center</h3>
+<p>My dashboard for taking <strong>social posts from idea to scheduled</strong>. I draft them, add images and review the finished posts before they go out.</p>
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/command-center-dark-compact.svg">
-  <source media="(max-width: 640px)" srcset="assets/command-center-light-compact.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/command-center-dark.svg">
-  <img src="assets/command-center-light.svg" alt="A social post moves from idea to draft, image, review and scheduled.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/command-center-dark-compact.svg">
+  <img width="360" src="assets/command-center-light-compact.svg" alt="A social post moves from idea to draft, image, review and scheduled.">
 </picture>
-
-<table align="center"><tr><td align="left">
-My dashboard for planning social posts. I use it to turn ideas into drafts, review them and schedule the finished posts.
-</td></tr></table>
-
-`Node.js` `SQLite`
-
-## What runs on my Umbrel
-
-<table align="center"><tr><td align="left">
-My Umbrel runs my AI agents, home automations, photos and music. I’ll add more services over time.
-</td></tr></table>
-
+</td>
+<td width="50%" valign="top" align="left">
+<h3>My Umbrel homelab</h3>
+<p>I run my <strong>AI agents and home automations</strong> on Umbrel, along with <code>Immich</code> for photos and <code>Music Assistant</code> for music. <em>I’ll add more services over time.</em></p>
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/umbrel-dark-compact.svg">
-  <source media="(max-width: 640px)" srcset="assets/umbrel-light-compact.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/umbrel-dark.svg">
-  <img src="assets/umbrel-light.svg" alt="Home Assistant runs my home automations. Hermes / Olympus is my Hermes bot and its agents. Immich replaces iCloud and Google Photos. Music Assistant replaces Spotify. Pi-hole blocks ads across my network. Unbound is my own recursive DNS resolver. Tailscale gives me private access from anywhere.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/umbrel-dark-compact.svg">
+  <img width="360" src="assets/umbrel-light-compact.svg" alt="Home Assistant runs my home automations. Hermes / Olympus is my Hermes bot and its agents. Immich replaces iCloud and Google Photos. Music Assistant replaces Spotify. Pi-hole blocks ads across my network. Unbound is my own recursive DNS resolver. Tailscale gives me private access from anywhere.">
 </picture>
+</td>
+</tr>
+</table>
 
-## Side hustle
+## Side hustle: Upsite Labs
+
+At [Upsite Labs](https://upsitelabs.pt/), we build **websites, online stores and AI tools** for small businesses.
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/upsite-labs-dark-compact.svg">
@@ -106,12 +79,8 @@ My Umbrel runs my AI agents, home automations, photos and music. I’ll add more
   <img src="assets/upsite-labs-light.svg" alt="Upsite Labs, one of my businesses: web, e-commerce, branding, software, automation and AI.">
 </picture>
 
-<table align="center"><tr><td align="left">
-At <a href="https://upsitelabs.pt/">Upsite Labs</a>, we build websites, online stores and AI tools for small businesses.
-</td></tr></table>
-
 ---
 
-**Contact:** [LinkedIn](https://www.linkedin.com/in/ad%C3%A9rito-neto-6740311b6/)
+[Find me on LinkedIn](https://www.linkedin.com/in/ad%C3%A9rito-neto-6740311b6/).
 
 </div>

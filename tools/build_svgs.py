@@ -102,6 +102,7 @@ INK = {".": [(.4, 1.5, "h.2")], ":": [(.4, .8, "h.2"), (.4, 1.5, "h.2")], "-": [
        "=": [(.2, .75, "h.6"), (.2, 1.3, "h.6")], "+": [(.15, 1, "h.7"), (.5, .6, "v.8")],
        "*": [(.15, 1, "h.7"), (.25, .65, "l.5 .7"), (.75, .65, "l-.5 .7")],
        "#": [(.1, .75, "h.8"), (.1, 1.3, "h.8"), (.35, .5, "v1.1"), (.65, .5, "v1.1")]}
+BAR = 40  # height of the hero's terminal title bar
 ROWS = [("AI", "OpenCode, DeepSeek Harness"), ("Homelab", "Umbrel"), ("OS", "Omarchy"),
         ("Side hustle", "Upsite Labs"), ("", "Game development")]
 HERO_ALT = ("Adérito. I’m the painter, AI is the brush. AI: OpenCode, DeepSeek Harness. Homelab: Umbrel. OS: Omarchy. "
@@ -133,8 +134,17 @@ def plasma(x, y, fade_from, last_row):
     return None
 
 
+def terminal_bar(s, compact):
+    """Decorative title bar. The host is invented."""
+    c, right, mid = s.c, s.w - 20, BAR / 2
+    s.add(f'<rect width="{s.w}" height="{BAR}" fill="{c["panel"]}"/><path d="M0 {BAR - .5}H{s.w}" stroke="{c["line"]}"/>')
+    s.path(f"M16 {mid - 7}h18v14h-18zM20 {mid - 3}l3 3-3 3M26 {mid + 3}h4", c["label"], 1.5)
+    s.text(s.w / 2, mid + 4.5, "ad3rito@omarchy: ~/profile" + ("" if compact else " — bash"), 12 if compact else 14, c["text"], anchor="middle")
+    s.path(f"M{right - 48} {mid + 4}h8M{right - 26} {mid - 4}h8v8h-8zM{right - 4} {mid - 4}l8 8M{right + 4} {mid - 4}l-8 8", c["label"], 1.5)
+
+
 def hero(theme, compact):
-    width, height = (360, 640) if compact else (850, 500)
+    width, height = (360, 640 + BAR) if compact else (850, 500 + BAR)
     s = Svg(width, height, HERO_ALT, theme)
     c, light = s.c, theme == "light"
     # Navy area behind the portrait. On light it is an inset; ivory eyes need the dark.
@@ -142,6 +152,8 @@ def hero(theme, compact):
     cell, top, left = (3.75, 2, 0) if compact else (4.6, 7, -6)
     s.defs = f'<clipPath id="card"><rect width="{width}" height="{height}" rx="14"/></clipPath><clipPath id="art"><rect width="{art_w}" height="{art_h}"/></clipPath>'
     s.add('<g clip-path="url(#card)">')
+    terminal_bar(s, compact)
+    s.add(f'<g transform="translate(0 {BAR})">')
     s.add(f'<g clip-path="url(#art)"><rect width="{art_w}" height="{art_h}" fill="{NAVY}"/><g transform="translate({left}) scale({cell})" fill="none" stroke-width=".17">')
 
     face = {(x, y + top): ch for y, row in enumerate(PORTRAIT) for x, ch in enumerate(row) if ch != " "}
@@ -195,7 +207,8 @@ def hero(theme, compact):
               f'<rect x="{vx}" y="{y - size}" width="{w + 6:.0f}" height="{size * 1.5:.0f}" fill="{c["bg"]}"/>'
               f'<rect class="typing" style="{timing}" x="{vx}" y="{y - size * .84:.1f}" width="{size * .55:.0f}" height="{size * 1.08:.0f}" fill="{c["hi"]}"/></g>')
         delay += took + .02
-    s.add(f'<rect class="cursor" style="animation-delay:{delay:.2f}s" x="{vx + w + size * .5:.0f}" y="{y - size * .84:.1f}" width="{size * .55:.0f}" height="{size * 1.08:.0f}" fill="{c["hi"]}"/></g>')
+    s.add(f'<rect class="cursor" style="animation-delay:{delay:.2f}s" x="{vx + w + size * .5:.0f}" y="{y - size * .84:.1f}" width="{size * .55:.0f}" height="{size * 1.08:.0f}" fill="{c["hi"]}"/></g></g>')
+    s.add(f'<rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="13.25" fill="none" stroke="{c["thin"]}" stroke-width="1.5"/>')
     # Everything rests in its final state; motion is only added when the reader allows it.
     s.style = (".boot,.type,.typing{opacity:0}@media (prefers-reduced-motion:no-preference){"
                ".plasma{animation:show .7s .3s ease-out both}.scan,.row{animation:show .01s both}"
