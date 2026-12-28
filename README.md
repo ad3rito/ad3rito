@@ -1,3 +1,5 @@
+<div align="center">
+
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-compact.svg">
   <source media="(max-width: 640px)" srcset="assets/hero-light-compact.svg">
@@ -97,3 +99,5 @@ We build websites, online stores and AI tools for small businesses. [Visit Upsit
 ---
 
 **Contact:** [LinkedIn](https://www.linkedin.com/in/ad%C3%A9rito-neto-6740311b6/)
+
+</div>

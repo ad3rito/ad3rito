@@ -69,6 +69,16 @@ class Svg:
         self.add(f'<g fill="{fill}" transform="translate({x:.1f} {y}) scale({scale:.5f} {-scale:.5f})">{"".join(uses)}</g>')
         return width
 
+    def measure(self, value, size, bold=False):
+        font = FONTS["b" if bold else "r"]
+        return sum(font["hmtx"][font.getBestCmap()[ord(c)]][0] for c in value) * size / font["head"].unitsPerEm
+
+    def row(self, cx, y, runs, gap):
+        """Centre several (value, size, fill, bold) runs on cx as one line."""
+        x = cx - (sum(self.measure(v, s, b) for v, s, _, b in runs) + gap * (len(runs) - 1)) / 2
+        for value, size, fill, bold in runs:
+            x += self.text(x, y, value, size, fill, bold=bold) + gap
+
     def lines(self, x, y, values, size, fill, step=22, **kw):
         for i, value in enumerate(values):
             self.text(x, y + i * step, value, size, fill, **kw)
@@ -160,29 +170,32 @@ def hero(theme, compact):
     s.add(f'<path class="eyes" fill="{IVORY}" shape-rendering="crispEdges" d="{eyes}"/></g></g>')
 
     if compact:
-        x, name_y, name, tag_y, tag, row_y, step, size, col = 18, 414, 66, 450, 20, 516, 25, 14, 106
+        cx, name_y, name, tag_y, tag, row_y, step, size = 180, 414, 66, 450, 20, 516, 25, 14
     else:
-        x, name_y, name, tag_y, tag, row_y, step, size, col = 424, 136, 82, 190, 28, 286, 33, 17, 130
+        cx, name_y, name, tag_y, tag, row_y, step, size = 624, 136, 82, 190, 28, 286, 33, 17
     s.add('<g class="name">')
-    s.text(x - 3, name_y, "Adérito", name, c["hi"], bold=True, tracking=-.045)
-    s.lines(x, tag_y, ["I’m the painter,", "AI is the brush."], tag, c["hi"], step=tag * 1.32)
+    name_w = s.text(cx, name_y, "Adérito", name, c["hi"], bold=True, tracking=-.045, anchor="middle")
+    s.lines(cx, tag_y, ["I’m the painter,", "AI is the brush."], tag, c["hi"], step=tag * 1.32, anchor="middle")
     s.add("</g>")
-    s.add(f'<rect class="boot" x="{x}" y="{name_y - name * .74:.0f}" width="{name * .42:.0f}" height="{name * .78:.0f}" fill="{c["hi"]}"/>')
+    s.add(f'<rect class="boot" x="{cx - name_w / 2:.0f}" y="{name_y - name * .74:.0f}" width="{name * .42:.0f}" height="{name * .78:.0f}" fill="{c["hi"]}"/>')
     delay = 2.6
     for i, (label, value) in enumerate(ROWS):
-        y = row_y + i * step
+        y, gap = row_y + i * step, size * 1.2 if label else 0
+        label_w, w = s.measure(label, size), s.measure(value, size)
+        x = cx - (label_w + gap + w) / 2
+        vx = round(x + label_w + gap, 1)
         s.add(f'<g class="row" style="animation-delay:{delay:.2f}s">')
         if label:
             s.text(x, y, label, size, c["label"])
         s.add("</g>")
-        w = s.text(x + col, y, value, size, c["text"])
+        s.text(vx, y, value, size, c["text"])
         took = len(value) * .017
         timing = f"animation-delay:{delay:.2f}s;animation-duration:{took:.2f}s"
         s.add(f'<g class="type" style="--w:{w:.0f}px;{timing};animation-timing-function:steps({len(value)})">'
-              f'<rect x="{x + col}" y="{y - size}" width="{w + 6:.0f}" height="{size * 1.5:.0f}" fill="{c["bg"]}"/>'
-              f'<rect class="typing" style="{timing}" x="{x + col}" y="{y - size * .84:.1f}" width="{size * .55:.0f}" height="{size * 1.08:.0f}" fill="{c["hi"]}"/></g>')
+              f'<rect x="{vx}" y="{y - size}" width="{w + 6:.0f}" height="{size * 1.5:.0f}" fill="{c["bg"]}"/>'
+              f'<rect class="typing" style="{timing}" x="{vx}" y="{y - size * .84:.1f}" width="{size * .55:.0f}" height="{size * 1.08:.0f}" fill="{c["hi"]}"/></g>')
         delay += took + .02
-    s.add(f'<rect class="cursor" style="animation-delay:{delay:.2f}s" x="{x + col + w + size * .5:.0f}" y="{y - size * .84:.1f}" width="{size * .55:.0f}" height="{size * 1.08:.0f}" fill="{c["hi"]}"/></g>')
+    s.add(f'<rect class="cursor" style="animation-delay:{delay:.2f}s" x="{vx + w + size * .5:.0f}" y="{y - size * .84:.1f}" width="{size * .55:.0f}" height="{size * 1.08:.0f}" fill="{c["hi"]}"/></g>')
     # Everything rests in its final state; motion is only added when the reader allows it.
     s.style = (".boot,.type,.typing{opacity:0}@media (prefers-reduced-motion:no-preference){"
                ".plasma{animation:show .7s .3s ease-out both}.scan,.row{animation:show .01s both}"
@@ -209,67 +222,68 @@ def assistant(theme, compact):
         s.path("M266 116C266 170 180 160 180 232C180 310 266 300 266 354", c["hi"])
         for i in (0, 1):
             x = 12 + i * 172
-            s.text(x + 2, 34, ask[i][0], 13, c["label"])
+            s.text(x + 82, 34, ask[i][0], 13, c["label"], anchor="middle")
             s.rect(x, 46, 164, 70, c["panel"])
-            s.lines(x + 12, 77, ask[i][1], 14, c["text"])
-            s.text(x + 2, 444, "Replies on its own", 13, c["label"])
+            s.lines(x + 82, 77, ask[i][1], 14, c["text"], anchor="middle")
+            s.text(x + 82, 444, "Replies on its own", 13, c["label"], anchor="middle")
             s.rect(x, 354, 164, 70, c["solid"])
-            s.lines(x + 12, 385, answers[i], 14, c["on_solid"])
+            s.lines(x + 82, 385, answers[i], 14, c["on_solid"], anchor="middle")
         cx, cy = 180, 232
     else:
         s.path("M262 92C340 92 330 160 425 160C520 160 510 92 588 92", c["hi"])
         s.path("M262 236C340 236 330 160 425 160C520 160 510 236 588 236", c["hi"])
         for i in (0, 1):
             y = i * 144
-            s.text(32, y + 42, ask[i][0], 15, c["label"])
+            s.text(147, y + 42, ask[i][0], 15, c["label"], anchor="middle")
             s.rect(32, y + 56, 230, 72, c["panel"])
-            s.lines(50, y + 87, ask[i][1], 17, c["text"])
-            s.text(588, y + 42, "Replies on its own", 15, c["label"])
+            s.lines(147, y + 87, ask[i][1], 17, c["text"], anchor="middle")
+            s.text(703, y + 42, "Replies on its own", 15, c["label"], anchor="middle")
             s.rect(588, y + 56, 230, 72, c["solid"])
-            s.lines(606, y + 87, answers[i], 17, c["on_solid"])
+            s.lines(703, y + 87, answers[i], 17, c["on_solid"], anchor="middle")
         cx, cy = 425, 160
     s.add(f'<circle cx="{cx}" cy="{cy}" r="70" fill="{c["bg"]}"/><circle cx="{cx}" cy="{cy}" r="60" fill="{c["solid"]}"/>')
     s.text(cx, cy - 3, "Assistant", 17, c["on_solid"], bold=True, anchor="middle")
     s.text(cx, cy + 18, "understands", 14, c["on_solid2"], anchor="middle")
-    s.text(s.w - (14 if compact else 32), s.h - 18, "Sample messages", 13, c["label"], anchor="end")
+    s.text(s.w / 2, s.h - 18, "Sample messages", 13, c["label"], anchor="middle")
     return s
 
 
-TEAM = [("Hestia", "turn on the evening lights.", "Home Assistant"), ("Daedalus", "check the containers.", "Docker"),
-        ("Hephaestus", "fix this script.", "Code"), ("Apollo", "look this up in the docs.", "Research"),
-        ("Orpheus", "find something to watch.", "Media")]
+TEAM = [("Hestia", ("turn on the", "evening lights."), "Home Assistant"), ("Daedalus", ("check the", "containers."), "Docker"),
+        ("Hephaestus", ("fix this", "script."), "Code"), ("Apollo", ("look this up", "in the docs."), "Research"),
+        ("Orpheus", ("find something", "to watch."), "Media")]
 
 
 def olympus(theme, compact):
     title = "Zeus sends sample messages to five specialist agents: " + ", ".join(f"{n} for {r}" for n, _, r in TEAM) + "."
     s = Svg(*((360, 540) if compact else (850, 372)), title, theme)
     c = s.c
+    cx, cy, radius = (180, 62, 53) if compact else (425, 82, 58)
     if compact:
-        for i in range(5):
-            y = 150 + i * 72
-            s.path(f"M42 100V{y - 14}Q42 {y} 56 {y}H64", c["line"])
-        s.add(f'<circle cx="54" cy="58" r="42" fill="{c["solid"]}"/>')
-        s.text(54, 65, "Zeus", 20, c["on_solid"], bold=True, anchor="middle")
-        s.text(110, 63, "coordinator", 15, c["label"])
-        for i, (name, message, role) in enumerate(TEAM):
-            y = 118 + i * 72
-            s.rect(64, y, 284, 64, c["panel"], 10)
-            s.text(78, y + 26, f"{name},", 15, c["hi"], bold=True)
-            s.text(336, y + 26, role, 13, c["label"], anchor="end")
-            s.text(78, y + 49, message, 15, c["text"])
+        for side in (-1, 1):  # a rail on each side, so the drawing stays symmetrical
+            rail, card = cx + side * 160, cx + side * 142
+            s.path(f"M{cx} {cy}H{rail - side * 14}Q{rail} {cy} {rail} {cy + 14}V{150 + 4 * 72}", c["line"])
+            for i in range(5):
+                s.path(f"M{rail} {150 + i * 72}H{card}", c["line"])
     else:
         for i in range(5):
-            s.path(f"M98 168C178 168 160 {48 + i * 60} 232 {48 + i * 60}", c["line"])
-        s.add(f'<circle cx="98" cy="168" r="62" fill="{c["bg"]}"/><circle cx="98" cy="168" r="52" fill="{c["solid"]}"/>')
-        s.text(98, 176, "Zeus", 24, c["on_solid"], bold=True, anchor="middle")
-        s.text(98, 250, "coordinator", 15, c["label"], anchor="middle")
-        for i, (name, message, role) in enumerate(TEAM):
-            y = 24 + i * 60
-            s.rect(232, y, 430, 48, c["panel"], 10)
-            w = s.text(250, y + 30, f"{name},", 17, c["hi"], bold=True)
-            s.text(250 + w + 10, y + 30, message, 17, c["text"])
-            s.text(682, y + 30, role, 16, c["label"])
-    s.text(s.w - (14 if compact else 32), s.h - 20, "Sample messages", 13, c["label"], anchor="end")
+            x = 101 + i * 162
+            s.path(f"M{cx} {cy}C{cx} 176 {x} 130 {x} 190", c["line"])
+    s.add(f'<circle cx="{cx}" cy="{cy}" r="{radius + 8}" fill="{c["bg"]}"/><circle cx="{cx}" cy="{cy}" r="{radius}" fill="{c["solid"]}"/>')
+    s.text(cx, cy + 3, "Zeus", 20 if compact else 24, c["on_solid"], bold=True, anchor="middle")
+    s.text(cx, cy + (21 if compact else 24), "coordinator", 13 if compact else 14, c["on_solid2"], anchor="middle")
+    for i, (name, message, role) in enumerate(TEAM):
+        if compact:
+            y = 122 + i * 72
+            s.rect(38, y, 284, 64, c["panel"], 10)
+            s.row(cx, y + 26, [(f"{name},", 15, c["hi"], True), (role, 13, c["label"], False)], 12)
+            s.text(cx, y + 49, " ".join(message), 15, c["text"], anchor="middle")
+        else:
+            x = 101 + i * 162
+            s.rect(x - 77, 190, 154, 96, c["panel"], 10)
+            s.text(x, 220, f"{name},", 17, c["hi"], bold=True, anchor="middle")
+            s.lines(x, 246, message, 15, c["text"], anchor="middle")
+            s.text(x, 312, role, 15, c["label"], anchor="middle")
+    s.text(cx, s.h - 20, "Sample messages", 13, c["label"], anchor="middle")
     return s
 
 
@@ -336,34 +350,29 @@ def room(s):
 
 def home3d(theme, compact):
     title = "Illustration of a 3D room with a lamp on, blinds half down and rain outside. The layout is invented."
-    s = Svg(*((360, 356) if compact else (850, 330)), title, theme)
+    s = Svg(*((360, 356) if compact else (850, 416)), title, theme)
     c = s.c
-    s.add(f'<g transform="translate({-25 if compact else 10} {-22 if compact else -24}) scale({.92 if compact else 1.22})">')
+    s.add(f'<g transform="translate({-25 if compact else 153} {-22 if compact else -26}) scale({.92 if compact else 1.22})">')
     room(s)
     s.add("</g>")
     facts = (("Weather", "Rain"), ("Lights", "On"), ("Blinds", "Half down"))
     for i, (label, value) in enumerate(facts):
-        if compact:
-            x, y = (18, 128, 226)[i], 264
-            s.text(x, y, label, 13, c["label"])
-            s.text(x, y + 25, value, 18, c["hi"], bold=True)
-        else:
-            y = 74 + i * 78
-            s.text(588, y, label, 15, c["label"])
-            s.text(588, y + 32, value, 26, c["hi"], bold=True)
-    s.text(18 if compact else 588, s.h - 26, "Invented layout, sample values", 13, c["label"])
+        x, y = ((66, 180, 294)[i], 264) if compact else (225 + i * 200, 336)
+        s.text(x, y, label, 13 if compact else 15, c["label"], anchor="middle")
+        s.text(x, y + (25 if compact else 30), value, 18 if compact else 24, c["hi"], bold=True, anchor="middle")
+    s.text(s.w / 2, s.h - (26 if compact else 20), "Invented layout, sample values", 13, c["label"], anchor="middle")
     return s
 
 
 def command_center(theme, compact):
-    s = Svg(*((360, 300) if compact else (850, 170)), "A social post moves from idea to draft, image, review and scheduled.", theme)
+    s = Svg(*((360, 424) if compact else (850, 170)), "A social post moves from idea to draft, image, review and scheduled.", theme)
     c, bar = s.c, "#5f70a8" if theme == "light" else "#4a5c98"
     for i, label in enumerate(("Idea", "Draft", "Image", "Review", "Scheduled")):
         last = i == 4
-        x, y, k = (16 + i * 28, 18 + i * 54, 1) if compact else (32 + i * 162, 30, 1.232)
+        x, y, k = (124, 20 + i * 80, 1) if compact else (32 + i * 162, 30, 1.232)
         s.add(f'<g transform="translate({x} {y}) scale({k})">')
         s.rect(0, 0, 112, 44, c["solid" if last else "panel"], 7)
-        rows = [["M12 22h46"], ["M12 13h84", "M12 22h66", "M12 31h76"], ["M50 16h50", "M50 28h38"], ["M50 16h30", "M50 28h22"], ["M50 16h30", "M50 28h22"]][i]
+        rows = [["M33 22h46"], ["M14 13h84", "M23 22h66", "M18 31h76"], ["M50 16h50", "M50 28h38"], ["M50 16h30", "M50 28h22"], ["M50 16h30", "M50 28h22"]][i]
         s.add(f'<path d="{"".join(rows)}" stroke="{bar}" stroke-width="5"/>')
         if i >= 2:
             s.rect(9, 9, 32, 26, c["on_solid2" if last else "text"], 3)
@@ -372,13 +381,13 @@ def command_center(theme, compact):
             s.path("M88 22l5 5 9-10", c["on_solid" if last else "hi"], 2.5)
         s.add("</g>")
         if compact:
-            s.text(x + 124, y + 28, label, 16, c["hi" if last else "text"])
+            s.text(180, y + 63, label, 15, c["hi" if last else "text"], bold=last, anchor="middle")
         else:
-            s.text(x, 116, label, 17, c["hi" if last else "text"], bold=last)
+            s.text(x + 69, 116, label, 17, c["hi" if last else "text"], bold=last, anchor="middle")
             if not last:
                 s.path(f"M{x + 142} 57h16", c["line"])
     if not compact:
-        s.text(818, 150, "Sample post", 13, c["label"], anchor="end")
+        s.text(425, 150, "Sample post", 13, c["label"], anchor="middle")
     return s
 
 
@@ -407,15 +416,19 @@ def umbrel(theme, compact):
         else:
             x, y, w, h = (i - 3) * 214, 160, 208, 154
         s.rect(x, y, w, h, c["bg"])
-        s.add(f'<g transform="translate({x + 18} {y + (22 if compact else 18)})">')
+        cx = x + w / 2
+        # On phones the icon sits beside the name and the pair is centred together.
+        pair = s.measure(name, 16, True) + 40
+        ix, iy = (cx - pair / 2, y + 11) if compact else (cx - 14, y + 18)
+        s.add(f'<g transform="translate({ix:.1f} {iy})">')
         s.path(icon, c["hi"])
         s.add("</g>")
         if compact:
-            s.text(64, y + 31, name, 16, c["hi"], bold=True)
-            s.text(64, y + 54, " ".join(text), 14, c["text"])
+            s.text(ix + 40, y + 31, name, 16, c["hi"], bold=True)
+            s.text(cx, y + 56, " ".join(text), 14, c["text"], anchor="middle")
         else:
-            s.text(x + 18, y + 80, name, 17, c["hi"], bold=True)
-            s.lines(x + 18, y + 106, text, 15, c["text"], step=21)
+            s.text(cx, y + 80, name, 17, c["hi"], bold=True, anchor="middle")
+            s.lines(cx, y + 106, text, 15, c["text"], step=21, anchor="middle")
     return s
 
 
@@ -423,15 +436,12 @@ def upsite(theme, compact):
     services = ("Web", "E-commerce", "Branding", "Software", "Automation", "AI")
     s = Svg(*((360, 236) if compact else (850, 210)), "Upsite Labs, one of my businesses: " + ", ".join(services) + ".", theme, bg=THEMES[theme]["solid"])
     c = s.c
-    if compact:
-        s.text(20, 44, "One of my businesses", 14, c["on_solid2"])
-        s.text(18, 98, "Upsite Labs", 48, c["on_solid"], bold=True, tracking=-.045)
-    else:
-        s.text(33, 66, "One of my businesses", 16, c["on_solid2"])
-        s.text(30, 136, "Upsite Labs", 62, c["on_solid"], bold=True, tracking=-.045)
-    for i, service in enumerate(services):
-        x, y = ((20, 190)[i % 2], 146 + i // 2 * 32) if compact else ((530, 690)[i % 2], 66 + i // 2 * 46)
-        s.text(x, y, service, 17 if compact else 19, c["on_solid"])
+    cx = s.w / 2
+    s.text(cx, 44 if compact else 50, "One of my businesses", 14 if compact else 16, c["on_solid2"], anchor="middle")
+    s.text(cx, 98 if compact else 118, "Upsite Labs", 48 if compact else 62, c["on_solid"], bold=True, tracking=-.045, anchor="middle")
+    size, per_row = (17, 2) if compact else (18, 6)
+    for i in range(0, 6, per_row):
+        s.row(cx, 146 + i * 16 if compact else 172, [(v, size, c["on_solid"], False) for v in services[i:i + per_row]], 30 if compact else 38)
     return s
 
 
