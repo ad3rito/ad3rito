@@ -84,9 +84,9 @@
 </tr>
 </table>
 
-## Side hustle: Upsite Labs
+<h2><img src="assets/upsite-favicon.png" width="22" height="22" alt=""> &nbsp; Side hustle: Upsite Labs</h2>
 
-At <a href="https://upsitelabs.pt/"><img src="assets/upsite-favicon.png" width="18" height="18" alt=""> <strong>Upsite Labs</strong></a>, we build <strong>websites and online stores</strong> for small businesses, plus <strong>AI tools</strong> that take care of tasks like replying to customer messages.
+At [Upsite Labs](https://upsitelabs.pt/), we build **websites and online stores** for small businesses, plus **AI tools** that take care of tasks like replying to customer messages.
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/upsite-labs-dark-compact.svg">
@@ -97,6 +97,6 @@ At <a href="https://upsitelabs.pt/"><img src="assets/upsite-favicon.png" width="
 
 ---
 
-<a href="https://www.linkedin.com/in/ad%C3%A9rito-neto-6740311b6/"><img src="assets/linkedin.svg" width="18" height="18" alt=""> <strong>Connect with me on LinkedIn</strong></a>
+<p><img src="assets/linkedin.svg" width="18" height="18" alt=""> &nbsp; <a href="https://www.linkedin.com/in/ad%C3%A9rito-neto-6740311b6/">Connect with me on LinkedIn</a></p>
 
 </div>
