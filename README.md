@@ -18,7 +18,9 @@
   <img src="assets/upsite-assistant-light.svg" alt="Sample messages: the assistant replies on its own to an Instagram DM and a WhatsApp DM.">
 </picture>
 
-Answers Instagram and WhatsApp DMs for businesses on its own. It has its own admin panel, and a person can step in when needed.
+<table align="center"><tr><td align="left">
+Upsite Assistant automatically replies to Instagram and WhatsApp messages for businesses. Staff can take over from the admin panel.
+</td></tr></table>
 
 `Cloudflare Workers` `AI agents`
 
@@ -31,7 +33,9 @@ Answers Instagram and WhatsApp DMs for businesses on its own. It has its own adm
   <img src="assets/olympus-light.svg" alt="Zeus sends sample messages to five specialist agents: Hestia for Home Assistant, Daedalus for Docker, Hephaestus for code, Apollo for research and Orpheus for media.">
 </picture>
 
-The team of agents behind my Hermes bot. I message Zeus, who passes the work to the right specialist. Built on Hermes Agent by Nous Research.
+<table align="center"><tr><td align="left">
+I message Zeus on Telegram. He sends each task to the right agent, like Hestia for Home Assistant or Daedalus for Docker. I built Olympus on Nous Research’s Hermes Agent.
+</td></tr></table>
 
 `Hermes Agent` `Docker` `Telegram`
 
@@ -44,7 +48,9 @@ The team of agents behind my Hermes bot. I message Zeus, who passes the work to 
   <img src="assets/council-light.svg" alt="One question goes to Claude, GPT and DeepSeek. They debate it and give one answer.">
 </picture>
 
-OpenCode is my coding agent setup. My Council command asks Claude, GPT and DeepSeek the same question, has them debate it, then gives me one answer.
+<table align="center"><tr><td align="left">
+I use OpenCode to work on code. When I want a second opinion, I run Council: Claude, GPT and DeepSeek weigh in on the same question, then I get one combined answer.
+</td></tr></table>
 
 `OpenCode` `Claude` `GPT` `DeepSeek`
 
@@ -57,7 +63,9 @@ OpenCode is my coding agent setup. My Council command asks Claude, GPT and DeepS
   <img src="assets/home-3d-wall-light.svg" alt="Illustration of a 3D room with a lamp on, blinds half down and rain outside. The layout is invented.">
 </picture>
 
-A 3D view of my home inside Home Assistant, with lights, blinds and live weather.
+<table align="center"><tr><td align="left">
+A custom Home Assistant card that shows my lights, blinds and live weather in a 3D view of my home.
+</td></tr></table>
 
 `Home Assistant` `Custom card`
 
@@ -70,13 +78,17 @@ A 3D view of my home inside Home Assistant, with lights, blinds and live weather
   <img src="assets/command-center-light.svg" alt="A social post moves from idea to draft, image, review and scheduled.">
 </picture>
 
-Where I plan social posts, from the first idea to the scheduled post.
+<table align="center"><tr><td align="left">
+My dashboard for planning social posts. I use it to turn ideas into drafts, review them and schedule the finished posts.
+</td></tr></table>
 
 `Node.js` `SQLite`
 
 ## What runs on my Umbrel
 
-My home server runs my agents and replaces some of the cloud services I used to rely on. I’ll be adding more over time.
+<table align="center"><tr><td align="left">
+My Umbrel runs my AI agents, home automations, photos and music. I’ll add more services over time.
+</td></tr></table>
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/umbrel-dark-compact.svg">
@@ -94,7 +106,9 @@ My home server runs my agents and replaces some of the cloud services I used to 
   <img src="assets/upsite-labs-light.svg" alt="Upsite Labs, one of my businesses: web, e-commerce, branding, software, automation and AI.">
 </picture>
 
-We build websites, online stores and AI tools for small businesses. [Visit Upsite Labs](https://upsitelabs.pt/)
+<table align="center"><tr><td align="left">
+At <a href="https://upsitelabs.pt/">Upsite Labs</a>, we build websites, online stores and AI tools for small businesses.
+</td></tr></table>
 
 ---
 
