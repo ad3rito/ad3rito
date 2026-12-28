@@ -24,11 +24,15 @@ class ProfileTest(unittest.TestCase):
     def test_readme_uses_every_asset_except_paired_desktop_cards(self):
         used = set(re.findall(r'(?:srcset|src)="([^"]+)"', README))
         # The README shows these side by side, so it uses their compact drawings at every width.
-        paired = ("upsite-assistant", "olympus", "council", "home-3d-wall", "command-center", "umbrel")
-        unused = {f"assets/{name}-{theme}.svg" for name in paired for theme in build.THEMES}
+        unused = {f"assets/{name}-{theme}.svg" for name in build.PAIRED for theme in build.THEMES}
         files = {f"assets/{p.name}" for p in (build.ROOT / "assets").iterdir()}
         self.assertEqual(used - files, set(), "README points at missing assets")
         self.assertEqual(files - used, unused)
+
+    def test_paired_cards_share_one_size(self):
+        for name in build.PAIRED:
+            for theme in build.THEMES:
+                self.assertIn('width="360" height="552" viewBox="0 0 360 552"', build.DRAWINGS[name](theme, True).render(), name)
 
     def test_nothing_private_or_retired_is_published(self):
         everything = README + "".join(p.read_text() for p in (build.ROOT / "tools").glob("build_*.py"))

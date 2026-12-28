@@ -458,8 +458,25 @@ def upsite(theme, compact):
     return s
 
 
-DRAWINGS = {"hero": hero, "upsite-assistant": assistant, "olympus": olympus, "council": council,
-            "home-3d-wall": home3d, "command-center": command_center, "umbrel": umbrel, "upsite-labs": upsite}
+CARD_H = 552  # every paired compact card, set by the tallest one (umbrel)
+
+
+def paired(draw):
+    """Centre a compact drawing in the shared card height so side-by-side cards match."""
+    def framed(theme, compact):
+        s = draw(theme, compact)
+        if compact and s.h != CARD_H:
+            if s.h > CARD_H:
+                raise ValueError(f"{draw.__name__} is {s.h} high, over the shared {CARD_H}")
+            s.parts = [f'<g transform="translate(0 {(CARD_H - s.h) / 2:g})">', *s.parts, "</g>"]
+            s.h = CARD_H
+        return s
+    return framed
+
+
+PAIRED = {"upsite-assistant": assistant, "olympus": olympus, "council": council,
+          "home-3d-wall": home3d, "command-center": command_center, "umbrel": umbrel}
+DRAWINGS = {"hero": hero, **{name: paired(draw) for name, draw in PAIRED.items()}, "upsite-labs": upsite}
 
 
 def main():
