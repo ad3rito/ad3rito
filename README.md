@@ -5,7 +5,7 @@
   <img src="assets/hero-light.svg" alt="Adérito. I’m the painter, AI is the brush. AI: OpenCode, DeepSeek Harness. Homelab: Umbrel. OS: Omarchy. Side hustle: Upsite Labs, game development.">
 </picture>
 
-**I’m Adérito.** I build **AI agents and automations** for businesses, and run my own services on a home server.
+**I’m Adérito.** I build **AI agents and automate business workflows**. At home, I run my own services on **Umbrel**.
 
 ## What I build
 
@@ -86,7 +86,7 @@
 
 ## Side hustle: Upsite Labs
 
-At [Upsite Labs](https://upsitelabs.pt/), we build **websites, online stores and AI tools** for small businesses.
+At <a href="https://upsitelabs.pt/"><img src="assets/upsite-favicon.png" width="18" height="18" alt=""> <strong>Upsite Labs</strong></a>, we build <strong>websites and online stores</strong> for small businesses, plus <strong>AI tools</strong> that take care of tasks like replying to customer messages.
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/upsite-labs-dark-compact.svg">
@@ -97,6 +97,6 @@ At [Upsite Labs](https://upsitelabs.pt/), we build **websites, online stores and
 
 ---
 
-[Find me on LinkedIn](https://www.linkedin.com/in/ad%C3%A9rito-neto-6740311b6/).
+<a href="https://www.linkedin.com/in/ad%C3%A9rito-neto-6740311b6/"><img src="assets/linkedin.svg" width="18" height="18" alt=""> <strong>Connect with me on LinkedIn</strong></a>
 
 </div>
